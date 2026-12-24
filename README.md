@@ -10,7 +10,7 @@
 
 ![Color Playground](./docs/images/screenshot.png)
 
-Demo: [www.ozoono.com/vuejs/vue-color-playground/](http://www.ozoono.com/projects/vue-color-playground/)
+[Live demo](https://ozoono.com/projects/vue-color-playground/)
 
 ## Notes
 * Built using [Vite](https://vite.dev/).
