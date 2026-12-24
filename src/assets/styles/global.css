@@ -1,0 +1,44 @@
+@import './tokens.css';
+
+:root {
+  font-family: var(--font-family);
+  font-size: var(--text-size);
+  line-height: 1.4;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+button,
+input {
+  font: inherit;
+}
+button {
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 4px;
+  font-size: var(--text-size);
+  color: var(--color-icon);
+}

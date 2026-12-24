@@ -1,65 +1,79 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import ColorFormats from './ColorFormats.vue'
+import AppIcon from './AppIcon.vue'
+import { useColorStore } from '../store'
+
+const store = useColorStore()
+const { colorRGB } = storeToRefs(store)
+const { saveColor } = store
+const previewStyle = computed(() => ({ backgroundColor: colorRGB.value }))
+</script>
+
 <template>
-  <div>
-    <div class="ui segment colorSample" v-bind:style="{backgroundColor: colorRGB}">
-      <button class="ui mini icon button" @click="saveColor">
-        <i class="heart icon"></i></button>
+  <div class="color-editor">
+    <div
+      class="colorSample"
+      :style="previewStyle"
+    >
+      <button
+        type="button"
+        class="icon-button save-color"
+        aria-label="Save favourite color"
+        title="Save favourite color"
+        @click="saveColor"
+      >
+        <AppIcon name="heart" />
+      </button>
     </div>
 
-    <div class="info">
-      <div class="left">     
-        <h2><span>RGB:</span> {{ colorRGB }}</h2>
-      </div>
-      <div class="right">
-        <h2><span>Hex:</span> {{ colorHex }}</h2>  
-      </div>
+    <div class="selector-panel">
+      <slot />
     </div>
 
+    <ColorFormats class="info" />
   </div>
 </template>
 
-<script>
-import { mapGetters, mapActions} from 'vuex';
-
-export default {
-  name: 'ColorPreview',
-  data() {
-    return {
-
-    }
-  },
-  computed: {
-    ...mapGetters([
-      'colorHex',
-      'colorRGB'
-    ]),
-  },  
-  methods: {
-    ...mapActions([
-          'saveColor'
-        ])
-  }
-}
-</script>
-
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-  .colorSample{
-    position: relative;
-    height: 150px;
-    border-radius: 5px;
+.color-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.selector-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.colorSample {
+  position: relative;
+  min-height: 220px;
+  margin: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 5px;
+}
+.save-color {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: var(--color-overlay);
+}
+.save-color:hover {
+  background: var(--color-surface);
+}
+.info {
+  grid-column: 1 / -1;
+}
+@media (max-width: 480px) {
+  .color-editor {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .button{
-    position: absolute;
-    bottom: 5px;
-    right: 5px;
-    margin-right: 0;
-    background-color: rgba(255,255,255,0.5);
+  .colorSample {
+    min-height: 180px;
   }
-.info{
-  display:flex;
-  justify-content: space-between;
-}  
-.info div{
-  flex: 0 1 auto;
 }
 </style>

@@ -1,0 +1,47 @@
+:root {
+  /* Text and icons */
+  --color-text: #25364a;
+  --color-text-strong: #1e293b;
+  --color-text-muted: #64748b;
+  --color-text-hover: #2c3e50;
+  --color-icon: #334155;
+
+  /* Surfaces and borders */
+  --color-surface: #fff;
+  --color-surface-subtle: #f8fafc;
+  --color-surface-hover: #f1f5f9;
+  --color-surface-active: #e2e8f0;
+  --color-border: #cbd5e1;
+  --color-panel-border: #d4d4d5;
+  --color-border-subtle: rgb(0 0 0 / 10%);
+  --color-border-indicator: rgb(0 0 0 / 12%);
+  --color-overlay: rgb(255 255 255 / 75%);
+  --color-overlay-strong: rgb(255 255 255 / 85%);
+
+  /* Interaction and feedback */
+  --color-focus: #2185d0;
+  --color-focus-ring: rgb(33 133 208 / 12%);
+  --color-success: #16803c;
+  --color-error: #b91c1c;
+  --color-favourite: #db2828;
+
+  /* RGB selector gradients */
+  --color-channel-red-soft: #fff0f0;
+  --color-channel-red: #ff0000;
+  --color-channel-green-soft: #f0fff0;
+  --color-channel-green: #00ff00;
+  --color-channel-blue-soft: #f0f0ff;
+  --color-channel-blue: #0000ff;
+  --color-slider-track: #ddd;
+  --color-slider-thumb-shade: rgb(0 0 0 / 5%);
+
+  /* Shadows */
+  --color-shadow: rgb(34 36 38 / 10%);
+  --color-shadow-strong: rgb(34 36 38 / 15%);
+
+  /* Shared typography */
+  --font-family: 'Avenir', Helvetica, Arial, sans-serif;
+  --text-size: 14px;
+  --title-size: 18px;
+  --section-title-size: 16px;
+}
