@@ -8,13 +8,17 @@
 
 > Play with color selectors in this demo developed with [Vue.js 3](https://vuejs.org/guide/) & [Pinia](https://pinia.vuejs.org/), using TypeScript.
 
-<img
-  src="./docs/images/screenshot.png"
-  alt="Color Playground"
-  width="684"
-/>
+<p align="center">
+  <img
+    src="./docs/images/screenshot.png"
+    alt="Color Playground"
+    width="684"
+  />
+</p>
 
-[Live demo](https://ozoono.com/projects/vue-color-playground/)
+<p align="center">
+  <a href="https://ozoono.com/projects/vue-color-playground/">Live demo</a>
+</p>
 
 ## Notes
 * Built using [Vite](https://vite.dev/).
